@@ -17,6 +17,5 @@ checkpoints/
 /Assignment-1B LLM Adaptation  Production Optimization.pdf
 /Enterprise_Variants_All_Assignments.pdf
 
-# Local upstream PDFs and extracted copies of copyrighted vendor documentation.
-/data/raw_pdfs/*.pdf
-/data/domain_corpus/*.txt
+# Red Hat source PDFs and extracted corpus are tracked under their
+# documented CC BY-SA 3.0 Unported terms. Keep generated caches ignored above.

@@ -4,14 +4,15 @@ This repository contains the reproducible data-collection and preprocessing
 work for **Variant V2: Troubleshooting Assistant for Customer Support**.
 The target domain is **Telecom / SaaS / Cloud Infrastructure**, and the goal is
 **support ticket deflection**: turn a customer's reported symptom into accurate,
-source-grounded troubleshooting steps for routine Tier-1 issues. Part A, Step 1
-currently extracts and cleans five acquired vendor PDFs. Base model inference
-and QLoRA training are outside this repository's current scope.
+source-grounded troubleshooting steps for routine Tier-1 issues. The current
+source set is five Red Hat Enterprise Linux 9 administration guides covering
+system performance, network configuration, virtualization, Identity
+Management, and automation. Base model inference and QLoRA training are
+outside this repository's current scope.
 
-The current source set covers Cisco VPN/client support and AWS cloud networking,
-load balancing, and firewalls. It does not yet provide carrier/mobile-network
-or SaaS-application-specific troubleshooting guidance; don't generate examples
-for those areas unless matching source documents are added.
+This source selection supports enterprise Linux and infrastructure support
+scenarios within the broader V2 domain; it is not a telecom carrier or
+SaaS-product-specific knowledge base.
 
 ## Project layout
 
@@ -22,19 +23,29 @@ for those areas unless matching source documents are added.
 - `reports/`: machine-readable corpus statistics and run reports
 - `tests/`: focused pipeline tests
 
-## Acquired sources
+## Acquired sources and attribution
 
-The source PDFs and their extracted full-text copies remain local and are
-excluded from Git. Obtain each document from its official publisher and save
-it under the exact filename shown:
+The five source PDFs and their extracted corpus TXT files are included in this
+repository. The legal notice in each PDF states that its documentation text and
+illustrations are licensed under **Creative Commons Attribution-ShareAlike 3.0
+Unported (CC BY-SA 3.0)**, except as otherwise noted. See the [license terms](https://creativecommons.org/licenses/by-sa/3.0/).
+Red Hat names and logos, and other third-party marks, remain subject to their
+owners' separate trademark terms; inclusion does not imply endorsement.
 
-| File in `data/raw_pdfs/` | Official source | Relevance to V2 |
+| File in `data/raw_pdfs/` | Official source | Corpus relevance |
 | --- | --- | --- |
-| `asa-920-vpn-config.pdf` | [Cisco Secure Firewall ASA VPN CLI Configuration Guide 9.20](https://www.cisco.com/c/en/us/td/docs/security/asa/asa920/configuration/vpn/asa-920-vpn-config.pdf) | Enterprise VPN configuration and troubleshooting |
-| `b-cisco-secure-client-admin-guide-5-1.pdf` | [Cisco Secure Client Administrator Guide 5.1](https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/Cisco-Secure-Client-5/admin/guide/b-cisco-secure-client-admin-guide-5-1.pdf) | Remote-access client administration and diagnostics |
-| `elb-ag.pdf` | [AWS Application Load Balancers Guide](https://docs.aws.amazon.com/pdfs/elasticloadbalancing/latest/application/elb-ag.pdf) | Listeners, target groups, health checks, diagnostics |
-| `network-firewall-developer-guide.pdf` | [AWS Network Firewall Developer Guide](https://docs.aws.amazon.com/pdfs/network-firewall/latest/developerguide/network-firewall-developer-guide.pdf) | Firewall policy, rules, logging, and diagnostics |
-| `vpc-ug.pdf` | [Amazon VPC User Guide](https://docs.aws.amazon.com/pdfs/vpc/latest/userguide/vpc-ug.pdf) | Routes, security groups, flow logs, connectivity |
+| `red_hat_enterprise_linux-9-monitoring_and_managing_system_status_and_performance-en-us.pdf` | [RHEL 9 Monitoring and managing system status and performance](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/monitoring_and_managing_system_status_and_performance/index) | Performance, system status, and resource diagnosis |
+| `Red_Hat_Enterprise_Linux-9-Automating_system_administration_by_using_RHEL_system_roles-en-US.pdf` | [RHEL 9 Automating system administration with system roles](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/automating_system_administration_by_using_rhel_system_roles/index) | Repeatable administration and configuration automation |
+| `red_hat_enterprise_linux-9-configuring_and_managing_networking-en-us.pdf` | [RHEL 9 Configuring and managing networking](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_networking/index) | Network interface, connection, and routing support |
+| `red_hat_enterprise_linux-9-configuring_and_managing_virtualization-en-us.pdf` | [RHEL 9 Configuring and managing virtualization](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_virtualization/index) | Virtualization host and VM operations |
+| `red_hat_enterprise_linux-9-managing_idm_users_groups_hosts_and_access_control_rules-en-us.pdf` | [RHEL 9 Managing IdM users, groups, hosts, and access control rules](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_idm_users_groups_hosts_and_access_control_rules/index) | Identity and access administration |
+
+The extracted text is a modified version for corpus preparation (page labels,
+whitespace normalization, filtering, and duplicate removal). It is distributed
+under the same CC BY-SA 3.0 terms with attribution to Red Hat and the original
+documentation URLs. The per-document source URL, PDF title, page count, size,
+SHA-256, license, and attribution are recorded in
+`reports/source_manifest.json`.
 
 `reports/source_manifest.json` records the source URL, embedded document title,
 page count, file size, and SHA-256 of each locally supplied PDF. The manifest
@@ -68,20 +79,20 @@ These are measured results for the five PDFs currently catalogued in
 
 | Cleaning stage | Files retained | Pages retained | Characters retained | Pages removed | Characters removed |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Extraction | 5 | 2,517 | 5,878,131 | 0 | 0 |
-| Length filter | 5 | 2,517 | 5,878,131 | 0 | 0 |
-| File deduplication | 5 | 2,517 | 5,878,131 | 0 | 0 |
-| Page deduplication | 5 | 2,509 | 5,848,903 | 8 | 29,228 |
-| Section deduplication | 5 | 2,509 | 5,760,113 | 0 | 88,790 |
-| English-language filter | 5 | 2,508 | 5,758,558 | 1 | 1,555 |
+| Extraction | 5 | 1,989 | 4,188,534 | 0 | 0 |
+| Length filter | 5 | 1,979 | 4,188,229 | 10 | 305 |
+| File deduplication | 5 | 1,979 | 4,188,229 | 0 | 0 |
+| Page deduplication | 5 | 1,955 | 4,134,012 | 24 | 54,217 |
+| Section deduplication | 5 | 1,955 | 3,945,545 | 0 | 188,467 |
+| English-language filter | 5 | 1,953 | 3,938,081 | 2 | 7,464 |
 
-All five source PDFs were processed (2,517 total pages). Five TXT files were
-retained; no source files were removed, nine duplicate/non-English pages were
-removed, and no pages required OCR. Section deduplication produced the largest
-character reduction (88,790 characters), because the manuals share repeated
-paragraph-like sections. The exact decisions and complete removal audit are
-in the machine-readable report. These results describe the current local
-source set only and should be regenerated if any PDFs change.
+All five source PDFs were processed (1,989 total pages), with five TXT files
+retained. In total 36 pages and 250,453 characters were removed. Five blank
+pages (one in each PDF) were explicitly flagged as requiring OCR; they were
+removed from the text corpus, not OCR'd. Section deduplication produced the
+largest reduction (188,467 characters). The complete per-item removal and OCR
+audit is in the machine-readable report. Rerun the pipeline after changing the
+source PDFs; these counts describe only the current source versions.
 
 Defaults are intentionally conservative and configurable: pages below 100
 characters and documents below 1,000 characters are filtered; exact equality
@@ -111,9 +122,7 @@ python -m pip install -r requirements.txt
 In VS Code, select `.venv/bin/python` as the workspace interpreter and install
 the Microsoft Python and Jupyter extensions if they are not already available.
 
-No GitHub remote is configured. Review the files and generated report before
-creating or pushing to the group repository. Both the raw vendor PDFs and the
-extracted full-text TXT files are intentionally gitignored to avoid
-redistributing copyrighted documentation. Provide teammates the official
-source URLs and have them acquire the PDFs into `data/raw_pdfs/` using the
-filenames above, then run the manifest and pipeline commands locally.
+The raw Red Hat PDFs and extracted TXT corpus are included in the repository
+for the assignment handoff under the license and attribution described above.
+Review each source PDF's legal notice and retain its attribution and
+share-alike terms when reusing or adapting the corpus.

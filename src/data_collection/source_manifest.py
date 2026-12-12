@@ -1,4 +1,4 @@
-"""Build a provenance manifest for the acquired V2 source PDFs."""
+"""Build a provenance manifest for acquired Red Hat documentation PDFs."""
 
 from __future__ import annotations
 
@@ -24,49 +24,109 @@ class Source:
     url: str
     relevance: str
     publisher: str
+    license_name: str
+    license_url: str
     rights_note: str
+
+
+RED_HAT_LICENSE = "Creative Commons Attribution-ShareAlike 3.0 Unported"
+RED_HAT_LICENSE_URL = "https://creativecommons.org/licenses/by-sa/3.0/"
 
 
 SOURCES: tuple[Source, ...] = (
     Source(
-        filename="asa-920-vpn-config.pdf",
-        title="CLI Book 3: Cisco Secure Firewall ASA VPN CLI Configuration Guide, 9.20",
-        url="https://www.cisco.com/c/en/us/td/docs/security/asa/asa920/configuration/vpn/asa-920-vpn-config.pdf",
-        relevance="Cisco ASA remote-access and site-to-site VPN configuration and troubleshooting.",
-        publisher="Cisco",
-        rights_note="Cisco documentation; consult Cisco's terms before redistribution.",
+        filename=(
+            "red_hat_enterprise_linux-9-monitoring_and_managing_system_status_"
+            "and_performance-en-us.pdf"
+        ),
+        title="Red Hat Enterprise Linux 9.0 Monitoring and managing system status and performance",
+        url=(
+            "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/"
+            "9/html/monitoring_and_managing_system_status_and_performance/index"
+        ),
+        relevance="Diagnosing and optimizing RHEL system performance, status, and resource utilization.",
+        publisher="Red Hat",
+        license_name=RED_HAT_LICENSE,
+        license_url=RED_HAT_LICENSE_URL,
+        rights_note=(
+            "The PDF legal notice licenses the documentation text and "
+            "illustrations under CC BY-SA 3.0 Unported, except as otherwise "
+            "noted. Red Hat trademarks remain subject to separate terms."
+        ),
     ),
     Source(
-        filename="b-cisco-secure-client-admin-guide-5-1.pdf",
-        title="Cisco Secure Client (including AnyConnect) Administrator Guide, Release 5.1",
-        url="https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/Cisco-Secure-Client-5/admin/guide/b-cisco-secure-client-admin-guide-5-1.pdf",
-        relevance="Enterprise remote-access client administration, deployment, and troubleshooting.",
-        publisher="Cisco",
-        rights_note="Cisco documentation; consult Cisco's terms before redistribution.",
+        filename=(
+            "Red_Hat_Enterprise_Linux-9-Automating_system_administration_by_"
+            "using_RHEL_system_roles-en-US.pdf"
+        ),
+        title="Red Hat Enterprise Linux 9 Automating system administration by using RHEL system roles",
+        url=(
+            "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/"
+            "9/html/automating_system_administration_by_using_rhel_system_roles/index"
+        ),
+        relevance="Repeatable system administration and configuration automation with RHEL system roles.",
+        publisher="Red Hat",
+        license_name=RED_HAT_LICENSE,
+        license_url=RED_HAT_LICENSE_URL,
+        rights_note=(
+            "The PDF legal notice licenses the documentation text and "
+            "illustrations under CC BY-SA 3.0 Unported, except as otherwise "
+            "noted. Red Hat trademarks remain subject to separate terms."
+        ),
     ),
     Source(
-        filename="elb-ag.pdf",
-        title="Elastic Load Balancing - Application Load Balancers",
-        url="https://docs.aws.amazon.com/pdfs/elasticloadbalancing/latest/application/elb-ag.pdf",
-        relevance="Application load balancer setup, listeners, target groups, health checks, and diagnostics.",
-        publisher="Amazon Web Services",
-        rights_note="AWS documentation; consult AWS's documentation terms before redistribution.",
+        filename="red_hat_enterprise_linux-9-configuring_and_managing_networking-en-us.pdf",
+        title="Red Hat Enterprise Linux 9 Configuring and managing networking",
+        url=(
+            "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/"
+            "9/html/configuring_and_managing_networking/index"
+        ),
+        relevance="Configuring network interfaces, connections, routing, and advanced networking on RHEL.",
+        publisher="Red Hat",
+        license_name=RED_HAT_LICENSE,
+        license_url=RED_HAT_LICENSE_URL,
+        rights_note=(
+            "The PDF legal notice licenses the documentation text and "
+            "illustrations under CC BY-SA 3.0 Unported, except as otherwise "
+            "noted. Red Hat trademarks remain subject to separate terms."
+        ),
     ),
     Source(
-        filename="network-firewall-developer-guide.pdf",
-        title="AWS Network Firewall - Developer Guide",
-        url="https://docs.aws.amazon.com/pdfs/network-firewall/latest/developerguide/network-firewall-developer-guide.pdf",
-        relevance="AWS network firewall policies, rules, logging, monitoring, and troubleshooting.",
-        publisher="Amazon Web Services",
-        rights_note="AWS documentation; consult AWS's documentation terms before redistribution.",
+        filename="red_hat_enterprise_linux-9-configuring_and_managing_virtualization-en-us.pdf",
+        title="Red Hat Enterprise Linux 9 Configuring and managing virtualization",
+        url=(
+            "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/"
+            "9/html/configuring_and_managing_virtualization/index"
+        ),
+        relevance="Operating and troubleshooting RHEL virtualization hosts and virtual machines.",
+        publisher="Red Hat",
+        license_name=RED_HAT_LICENSE,
+        license_url=RED_HAT_LICENSE_URL,
+        rights_note=(
+            "The PDF legal notice licenses the documentation text and "
+            "illustrations under CC BY-SA 3.0 Unported, except as otherwise "
+            "noted. Red Hat trademarks remain subject to separate terms."
+        ),
     ),
     Source(
-        filename="vpc-ug.pdf",
-        title="Amazon Virtual Private Cloud - User Guide",
-        url="https://docs.aws.amazon.com/pdfs/vpc/latest/userguide/vpc-ug.pdf",
-        relevance="VPC networking, routes, security groups, flow logs, and connection troubleshooting.",
-        publisher="Amazon Web Services",
-        rights_note="AWS documentation; consult AWS's documentation terms before redistribution.",
+        filename=(
+            "red_hat_enterprise_linux-9-managing_idm_users_groups_hosts_and_"
+            "access_control_rules-en-us.pdf"
+        ),
+        title="Red Hat Enterprise Linux 9 Managing IdM users, groups, hosts, and access control rules",
+        url=(
+            "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/"
+            "9/html/managing_idm_users_groups_hosts_and_access_control_rules/index"
+        ),
+        relevance="Troubleshooting Identity Management identities, groups, hosts, and access controls.",
+        publisher="Red Hat",
+        license_name=RED_HAT_LICENSE,
+        license_url=RED_HAT_LICENSE_URL,
+        rights_note=(
+            "The PDF legal notice licenses the documentation text and "
+            "illustrations under CC BY-SA 3.0 Unported, except as otherwise "
+            "noted. Red Hat trademarks remain subject to separate terms."
+        ),
     ),
 )
 
@@ -88,7 +148,7 @@ def build_manifest(
     missing = sorted(set(sources_by_filename) - {path.name for path in pdf_paths})
     if unknown or missing:
         raise ValueError(
-            "The local PDF set does not match the V2 source catalog. "
+            "The local PDF set does not match the Red Hat source catalog. "
             f"Unknown files: {unknown}; missing files: {missing}."
         )
 
