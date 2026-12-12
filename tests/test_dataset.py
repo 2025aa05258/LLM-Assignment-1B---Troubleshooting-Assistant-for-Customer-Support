@@ -42,7 +42,9 @@ def _write_grounded_dataset(
                 "response": (
                     "Follow the documented diagnostic procedure to check the "
                     "current system status, then use its findings to guide the "
-                    "next support action. [Source: Test guide, PDF p. 1.]"
+                    "next support action. Verify the relevant service state and "
+                    "preserve the documented command sequence for the ticket "
+                    "handoff. [Source: Test guide, PDF p. 1.]"
                 ),
             }
         )
@@ -69,7 +71,14 @@ def _write_grounded_dataset(
 def test_validate_dataset_accepts_grounded_two_field_records(tmp_path: Path) -> None:
     dataset, provenance, corpus = _write_grounded_dataset(tmp_path)
 
-    result = validate_dataset(dataset, provenance, corpus)
+    result = validate_dataset(
+        dataset,
+        provenance,
+        corpus,
+        minimum_examples=1,
+        maximum_examples=50,
+        maximum_template_share=1.0,
+    )
 
     assert result["valid"] is True
     assert result["record_count"] == 1
@@ -84,7 +93,14 @@ def test_validate_dataset_rejects_evidence_missing_from_cited_page(
     )
 
     with pytest.raises(ValueError, match="evidence not found"):
-        validate_dataset(dataset, provenance, corpus)
+        validate_dataset(
+            dataset,
+            provenance,
+            corpus,
+            minimum_examples=1,
+            maximum_examples=50,
+            maximum_template_share=1.0,
+        )
 
 
 def test_split_dataset_is_deterministic_and_keeps_provenance_aligned(
@@ -100,6 +116,9 @@ def test_split_dataset_is_deterministic_and_keeps_provenance_aligned(
         tmp_path / "first_eval.jsonl",
         tmp_path / "first_report.json",
         seed=42,
+        minimum_examples=1,
+        maximum_examples=50,
+        maximum_template_share=1.0,
     )
     second_report = split_dataset(
         dataset,
@@ -109,6 +128,9 @@ def test_split_dataset_is_deterministic_and_keeps_provenance_aligned(
         tmp_path / "second_eval.jsonl",
         tmp_path / "second_report.json",
         seed=42,
+        minimum_examples=1,
+        maximum_examples=50,
+        maximum_template_share=1.0,
     )
 
     assert (first_report["train_examples"], first_report["eval_examples"]) == (4, 1)

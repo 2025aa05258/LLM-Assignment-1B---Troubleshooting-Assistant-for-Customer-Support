@@ -51,10 +51,15 @@ def validate_dataset(
     provenance_path: Path,
     corpus_directory: Path,
     minimum_instruction_words: int = 7,
-    minimum_response_words: int = 12,
+    minimum_response_words: int = 30,
     near_duplicate_threshold: float = 0.92,
+    minimum_examples: int = 40,
+    maximum_examples: int = 50,
+    maximum_template_share: float = 0.20,
 ) -> dict[str, Any]:
     """Validate every row and raise ValueError when any check fails."""
+    if minimum_response_words < 30:
+        raise ValueError("minimum_response_words must be at least 30")
     records, errors = _read_jsonl(dataset_path)
     provenance, provenance_errors = _read_jsonl(provenance_path)
     errors.extend(provenance_errors)
@@ -62,6 +67,7 @@ def validate_dataset(
     seen_instructions: dict[str, int] = {}
     seen_pairs: dict[tuple[str, str], int] = {}
     normalized_instructions: list[tuple[int, str]] = []
+    instruction_templates: dict[str, int] = {}
     provenance_by_hash: dict[str, tuple[int, dict[str, Any]]] = {}
 
     for line_number, metadata in enumerate(provenance, 1):
@@ -111,6 +117,9 @@ def validate_dataset(
 
         normalized_instruction = normalize_evidence(instruction)
         normalized_response = normalize_evidence(response)
+        instruction_words_normalized = normalized_instruction.split()
+        template = " ".join(instruction_words_normalized[:4])
+        instruction_templates[template] = instruction_templates.get(template, 0) + 1
         if normalized_instruction in seen_instructions:
             errors.append(
                 f"{dataset_path}:{index}: duplicate instruction from line "
@@ -199,6 +208,20 @@ def validate_dataset(
                     f"of line {previous_line} (similarity {similarity:.3f})"
                 )
 
+    if not minimum_examples <= len(records) <= maximum_examples:
+        errors.append(
+            f"{dataset_path}: dataset must contain {minimum_examples}-"
+            f"{maximum_examples} examples; found {len(records)}"
+        )
+
+    for template, count in sorted(instruction_templates.items()):
+        template_share = count / len(records) if records else 0
+        if template_share > maximum_template_share:
+            errors.append(
+                f"{dataset_path}: instruction template {template!r} appears "
+                f"{count}/{len(records)} times ({template_share:.1%})"
+            )
+
     result = {
         "valid": not errors,
         "record_count": len(records),
@@ -228,7 +251,11 @@ def _parse_args() -> argparse.Namespace:
         default=Path("datasets/instruction_dataset_provenance.jsonl"),
     )
     parser.add_argument("--corpus-dir", type=Path, default=Path("data/domain_corpus"))
+    parser.add_argument("--minimum-response-words", type=int, default=30)
     parser.add_argument("--near-duplicate-threshold", type=float, default=0.92)
+    parser.add_argument("--minimum-examples", type=int, default=40)
+    parser.add_argument("--maximum-examples", type=int, default=50)
+    parser.add_argument("--maximum-template-share", type=float, default=0.20)
     return parser.parse_args()
 
 
@@ -242,7 +269,11 @@ def main() -> None:
         arguments.dataset,
         arguments.provenance,
         arguments.corpus_dir,
+        minimum_response_words=arguments.minimum_response_words,
         near_duplicate_threshold=arguments.near_duplicate_threshold,
+        minimum_examples=arguments.minimum_examples,
+        maximum_examples=arguments.maximum_examples,
+        maximum_template_share=arguments.maximum_template_share,
     )
     print(json.dumps(result, indent=2))
 

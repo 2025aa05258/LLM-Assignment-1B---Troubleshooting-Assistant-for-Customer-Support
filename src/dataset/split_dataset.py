@@ -22,11 +22,21 @@ def split_dataset(
     report_path: Path,
     seed: int = 42,
     train_ratio: float = 0.80,
+    minimum_examples: int = 40,
+    maximum_examples: int = 50,
+    maximum_template_share: float = 0.20,
 ) -> dict[str, Any]:
     """Validate and split pairs and their provenance with a deterministic seed."""
     if not 0 < train_ratio < 1:
         raise ValueError("train_ratio must be strictly between 0 and 1")
-    validate_dataset(dataset_path, provenance_path, corpus_directory)
+    validate_dataset(
+        dataset_path,
+        provenance_path,
+        corpus_directory,
+        minimum_examples=minimum_examples,
+        maximum_examples=maximum_examples,
+        maximum_template_share=maximum_template_share,
+    )
     dataset = _read_jsonl(dataset_path)
     provenance = _read_jsonl(provenance_path)
     if len(dataset) != len(provenance):
@@ -99,6 +109,9 @@ def _parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--train-ratio", type=float, default=0.80)
+    parser.add_argument("--minimum-examples", type=int, default=40)
+    parser.add_argument("--maximum-examples", type=int, default=50)
+    parser.add_argument("--maximum-template-share", type=float, default=0.20)
     return parser.parse_args()
 
 
@@ -113,6 +126,9 @@ def main() -> None:
         arguments.report,
         arguments.seed,
         arguments.train_ratio,
+        arguments.minimum_examples,
+        arguments.maximum_examples,
+        arguments.maximum_template_share,
     )
     print(json.dumps(result, indent=2))
 

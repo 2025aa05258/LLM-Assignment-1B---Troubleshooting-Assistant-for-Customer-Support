@@ -113,7 +113,7 @@ changing source documents.
 
 ## Part B — instruction dataset
 
-The current dataset contains **25 manually curated instruction-response
+The current dataset contains **43 manually curated instruction-response
 pairs**, authored only from the cleaned TXT files in `data/domain_corpus/`.
 No external LLM was used. The dataset is a small, auditable starter set for
 this five-document corpus; it is not production-scale coverage, and the
@@ -138,12 +138,20 @@ python -m src.dataset.split_dataset
 python -m pytest -q
 ```
 
-The default split uses seed `42` and an 80:20 ratio: **20 training examples**
-in `datasets/train.jsonl` and **5 evaluation examples** in
+The default split uses seed `42` and an 80:20 ratio: **34 training examples**
+in `datasets/train.jsonl` and **9 evaluation examples** in
 `datasets/eval.jsonl`. Matching `train_provenance.jsonl` and
 `eval_provenance.jsonl` sidecars preserve traceability. The measured counts
 and split settings are in `reports/dataset_split_statistics.json`. Re-running
 with the same inputs and seed reproduces the same records in each split.
+
+The additional assignment instructions require 40–50 pairs, at least 300
+PDF pages of source material, concise source-grounded answers, and varied
+question types. The five PDFs provide 1,989 extracted pages. Validation now
+requires 40–50 records, at least 30 words per response, and no instruction
+template representing more than 20% of the dataset. No external LLM was used,
+so every pair is manually curated and evidence-checked rather than generated
+verbatim.
 
 Five examples from the generated dataset:
 

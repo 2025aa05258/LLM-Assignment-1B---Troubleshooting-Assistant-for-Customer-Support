@@ -1,0 +1,81 @@
+{
+  "method": "Deterministic random sample of 12 curated pairs using seed 2025.",
+  "minimum_response_words": 30,
+  "minimum_dataset_pairs": 40,
+  "maximum_dataset_pairs": 50,
+  "maximum_instruction_template_share": 0.20,
+  "pairs_checked": [
+    {
+      "example_id": "virtualization-snapshot-types",
+      "question_type": "comparative",
+      "assessment": "Concise, source-grounded comparison of snapshot options.",
+      "verbatim_copy_concern": "none"
+    },
+    {
+      "example_id": "network-default-dhcp",
+      "question_type": "factual",
+      "assessment": "Confirms default behavior and adds the relevant IPv4/IPv6 scope.",
+      "verbatim_copy_concern": "none"
+    },
+    {
+      "example_id": "network-vlan-create",
+      "question_type": "procedural",
+      "assessment": "Explains VLAN semantics and the documented creation command.",
+      "verbatim_copy_concern": "none"
+    },
+    {
+      "example_id": "virtualization-default-network",
+      "question_type": "procedural",
+      "assessment": "Lists recovery checks and commands without unsupported facts.",
+      "verbatim_copy_concern": "none"
+    },
+    {
+      "example_id": "virtualization-shutdown-force",
+      "question_type": "procedural",
+      "assessment": "Distinguishes responsive shutdown from forced destruction.",
+      "verbatim_copy_concern": "none"
+    },
+    {
+      "example_id": "performance-vmstat-overview",
+      "question_type": "factual",
+      "assessment": "Explains the utility's coverage and the active-memory option.",
+      "verbatim_copy_concern": "none"
+    },
+    {
+      "example_id": "roles-syntax-check",
+      "question_type": "procedural",
+      "assessment": "States the syntax command and its validation limitation.",
+      "verbatim_copy_concern": "none"
+    },
+    {
+      "example_id": "roles-run-playbook",
+      "question_type": "procedural",
+      "assessment": "Names the playbook command and cautions about valid but wrong configuration.",
+      "verbatim_copy_concern": "none"
+    },
+    {
+      "example_id": "virtualization-emulated-cpu-warning",
+      "question_type": "comparative",
+      "assessment": "Explains KVM failure and why the unsupported qemu workaround is discouraged.",
+      "verbatim_copy_concern": "none"
+    },
+    {
+      "example_id": "performance-vmstat-active-memory",
+      "question_type": "factual",
+      "assessment": "Directly identifies the active/inactive memory command.",
+      "verbatim_copy_concern": "none"
+    },
+    {
+      "example_id": "roles-bootloader-gather",
+      "question_type": "procedural",
+      "assessment": "Explains fact gathering and troubleshooting use of boot-loader facts.",
+      "verbatim_copy_concern": "none"
+    },
+    {
+      "example_id": "performance-sar-current-day",
+      "question_type": "factual",
+      "assessment": "Identifies sar and its sysstat package with a clear scope.",
+      "verbatim_copy_concern": "none"
+    }
+  ]
+}

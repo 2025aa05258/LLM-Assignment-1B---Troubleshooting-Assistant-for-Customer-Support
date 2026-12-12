@@ -32,7 +32,7 @@ verified run; rerun the pipeline after replacing any source PDFs.
 
 ## Instruction dataset handoff
 
-The Day 2 dataset has 25 manually curated instruction-response pairs. Every
+The Day 2 dataset has 43 manually curated instruction-response pairs. Every
 answer was checked against evidence fragments on cited pages of the cleaned
 corpus; no external LLM was used. The SFT file has exactly `instruction` and
 `response` fields, with source/page citations in the response. A separate
@@ -40,7 +40,7 @@ provenance JSONL keeps source URLs, licenses, page references, and evidence.
 Validation checks the JSONL schema, content quality, duplicate questions,
 citation format, and evidence against the cleaned text.
 
-With random seed 42, the 80:20 split contains 20 training and 5 evaluation
+With random seed 42, the 80:20 split contains 34 training and 9 evaluation
 examples. Reproduce the dataset and split from the repository root with:
 
 ```bash

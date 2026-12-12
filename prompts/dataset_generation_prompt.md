@@ -1,7 +1,7 @@
 # Dataset curation method
 
 No external LLM was used to generate the instruction-response dataset, so no
-LLM generation prompt was executed. The 25 pairs in
+LLM generation prompt was executed. The 40-50 pairs in
 `datasets/curated_examples.jsonl` were manually authored using only
 `data/domain_corpus/*.txt`.
 
@@ -13,7 +13,8 @@ For each candidate pair:
    documented diagnostic procedure in the available RHEL 9 guides.
 2. Answer only with facts and commands present in the cleaned source text.
    Preserve command spelling and placeholders. Do not fill gaps with outside
-   knowledge; omit an unsupported detail instead.
+   knowledge; omit an unsupported detail instead. Use a concise answer of 30
+   or more words in your own words, rather than copying source text verbatim.
 3. Check every answer against one or more surviving `[Page N]` blocks in the
    cleaned TXT files. Record the source PDF filename, page number(s), and
    exact evidence fragments in the curation JSONL.
@@ -31,9 +32,10 @@ provenance JSONL file.
 
 ## Scope and size
 
-This is a 25-example manually curated starter dataset, not a claim of
+This is a 40-50-example manually curated dataset, not a claim of
 production-scale coverage. It is intentionally small for the current
 five-document corpus and can be inspected end-to-end before any downstream
 fine-tuning. Suitability for a particular model or GPU should be reassessed by
-the training owner; expanding coverage requires additional reviewed examples
-grounded in the licensed source corpus.
+the training owner. The validator requires at least 40 and at most 50 records,
+at least 30 words in every response, and no instruction template representing
+more than 20% of the dataset.
