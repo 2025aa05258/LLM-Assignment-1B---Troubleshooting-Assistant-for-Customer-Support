@@ -1,0 +1,75 @@
+{
+  "generated_at_utc": "2026-12-12T17:19:47.470515+00:00",
+  "variant": "V2",
+  "use_case": "Troubleshooting Assistant for Customer Support",
+  "domain": "Telecom / SaaS / Cloud Infrastructure",
+  "objective": "Support ticket deflection for documented routine Tier-1 issues",
+  "source_count": 5,
+  "sources": [
+    {
+      "filename": "asa-920-vpn-config.pdf",
+      "title": "CLI Book 3: Cisco Secure Firewall ASA VPN CLI Configuration Guide, 9.20",
+      "url": "https://www.cisco.com/c/en/us/td/docs/security/asa/asa920/configuration/vpn/asa-920-vpn-config.pdf",
+      "relevance": "Cisco ASA remote-access and site-to-site VPN configuration and troubleshooting.",
+      "publisher": "Cisco",
+      "rights_note": "Cisco documentation; consult Cisco's terms before redistribution.",
+      "local_path": "data/raw_pdfs/asa-920-vpn-config.pdf",
+      "embedded_title": "CLI Book 3: Cisco Secure Firewall ASA VPN CLI Configuration Guide, 9.20",
+      "page_count": 328,
+      "size_bytes": 6713253,
+      "sha256": "b93f5640b55de141406815a5deedbb81c30f28672ee1c1f5efc4e9217aca40f2"
+    },
+    {
+      "filename": "b-cisco-secure-client-admin-guide-5-1.pdf",
+      "title": "Cisco Secure Client (including AnyConnect) Administrator Guide, Release 5.1",
+      "url": "https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/Cisco-Secure-Client-5/admin/guide/b-cisco-secure-client-admin-guide-5-1.pdf",
+      "relevance": "Enterprise remote-access client administration, deployment, and troubleshooting.",
+      "publisher": "Cisco",
+      "rights_note": "Cisco documentation; consult Cisco's terms before redistribution.",
+      "local_path": "data/raw_pdfs/b-cisco-secure-client-admin-guide-5-1.pdf",
+      "embedded_title": "Cisco Secure Client (including AnyConnect) Administrator Guide, Release 5.1",
+      "page_count": 350,
+      "size_bytes": 6898879,
+      "sha256": "fe4eb064821f0682b0f0bdc14429f3e4b468372734d6919da046d009f532fdb1"
+    },
+    {
+      "filename": "elb-ag.pdf",
+      "title": "Elastic Load Balancing - Application Load Balancers",
+      "url": "https://docs.aws.amazon.com/pdfs/elasticloadbalancing/latest/application/elb-ag.pdf",
+      "relevance": "Application load balancer setup, listeners, target groups, health checks, and diagnostics.",
+      "publisher": "Amazon Web Services",
+      "rights_note": "AWS documentation; consult AWS's documentation terms before redistribution.",
+      "local_path": "data/raw_pdfs/elb-ag.pdf",
+      "embedded_title": "Elastic Load Balancing - Application Load Balancers",
+      "page_count": 477,
+      "size_bytes": 3669075,
+      "sha256": "481cdb442f92d038a368442534632e54034d1312a2421464ddd80b50b28e6a5d"
+    },
+    {
+      "filename": "network-firewall-developer-guide.pdf",
+      "title": "AWS Network Firewall - Developer Guide",
+      "url": "https://docs.aws.amazon.com/pdfs/network-firewall/latest/developerguide/network-firewall-developer-guide.pdf",
+      "relevance": "AWS network firewall policies, rules, logging, monitoring, and troubleshooting.",
+      "publisher": "Amazon Web Services",
+      "rights_note": "AWS documentation; consult AWS's documentation terms before redistribution.",
+      "local_path": "data/raw_pdfs/network-firewall-developer-guide.pdf",
+      "embedded_title": "AWS Network Firewall - Developer Guide",
+      "page_count": 597,
+      "size_bytes": 6256126,
+      "sha256": "3d99a1bed0d0cb43432402e003fd89700c3bbcf1137f06d0955caa2696863260"
+    },
+    {
+      "filename": "vpc-ug.pdf",
+      "title": "Amazon Virtual Private Cloud - User Guide",
+      "url": "https://docs.aws.amazon.com/pdfs/vpc/latest/userguide/vpc-ug.pdf",
+      "relevance": "VPC networking, routes, security groups, flow logs, and connection troubleshooting.",
+      "publisher": "Amazon Web Services",
+      "rights_note": "AWS documentation; consult AWS's documentation terms before redistribution.",
+      "local_path": "data/raw_pdfs/vpc-ug.pdf",
+      "embedded_title": "Amazon Virtual Private Cloud - User Guide",
+      "page_count": 765,
+      "size_bytes": 7204299,
+      "sha256": "2ebb80b43af407fc16bb53e393fdc73904c95365175935558372911afbcbccbb"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+*.log
+*.tmp
+
+# Local environment and generated model artifacts
+.env
+*.safetensors
+*.gguf
+checkpoints/
+
+# Original course handouts in the workspace; keep them unmodified.
+/Assignment-1B LLM Adaptation  Production Optimization.pdf
+/Enterprise_Variants_All_Assignments.pdf
+
+# Local upstream PDFs and extracted copies of copyrighted vendor documentation.
+/data/raw_pdfs/*.pdf
+/data/domain_corpus/*.txt
