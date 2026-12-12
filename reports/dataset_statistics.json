@@ -1,0 +1,28 @@
+{
+  "generated_at_utc": "2026-12-12T19:43:12.290907+00:00",
+  "status": "validated",
+  "generation_method": "Manually curated from the cleaned source TXT files.",
+  "external_llm_used": false,
+  "record_count": 25,
+  "schema": [
+    "instruction",
+    "response"
+  ],
+  "dataset_path": "/Users/shobhanaiyer/Desktop/llm_assignment_1/datasets/instruction_dataset.jsonl",
+  "provenance_path": "/Users/shobhanaiyer/Desktop/llm_assignment_1/datasets/instruction_dataset_provenance.jsonl",
+  "curated_source_path": "/Users/shobhanaiyer/Desktop/llm_assignment_1/datasets/curated_examples.jsonl",
+  "validation": {
+    "valid": true,
+    "record_count": 25,
+    "provenance_record_count": 25,
+    "required_fields": [
+      "instruction",
+      "response"
+    ],
+    "exact_duplicate_instruction_count": 0,
+    "near_duplicate_threshold": 0.92,
+    "errors": []
+  },
+  "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+  "source_count": 5
+}

@@ -19,7 +19,10 @@ SaaS-product-specific knowledge base.
 - `data/raw_pdfs/`: original domain-source PDFs
 - `data/domain_corpus/`: extracted, cleaned text, one file per retained PDF
 - `src/`: reusable extraction and preprocessing modules
-- `notebooks/`: short, reproducible walkthroughs
+- `datasets/`: manually curated SFT records, provenance, and fixed-seed splits
+- `prompts/`: curation method and shared evaluation prompts
+- `notebooks/`: one executed Part A/B handoff notebook, with a marked Part C
+  integration section for Gyanendra
 - `reports/`: machine-readable corpus statistics and run reports
 - `tests/`: focused pipeline tests
 
@@ -107,6 +110,107 @@ The source-manifest and cleaning report are generated outputs and should be
 reviewed after each change to `data/raw_pdfs/`. The report contains measured
 statistics from the most recent pipeline run; do not copy old totals after
 changing source documents.
+
+## Part B — instruction dataset
+
+The current dataset contains **25 manually curated instruction-response
+pairs**, authored only from the cleaned TXT files in `data/domain_corpus/`.
+No external LLM was used. The dataset is a small, auditable starter set for
+this five-document corpus; it is not production-scale coverage, and the
+training owner should reassess the data volume against the selected model,
+GPU memory, and training configuration before fine-tuning.
+
+Each line of `datasets/instruction_dataset.jsonl` has exactly two fields:
+`instruction` and `response`. Responses include PDF page citations. The
+separate `datasets/instruction_dataset_provenance.jsonl` maps every
+instruction to its source document, URL, license, cited page(s), and evidence
+fragments. Generation fails if cited pages or evidence do not match the
+cleaned corpus. `datasets/curated_examples.jsonl` contains the reviewable
+curation input. `reports/dataset_statistics.json` records the measured
+generation and validation result.
+
+Generate, validate, and split from the repository root:
+
+```bash
+python -m src.dataset.generate_dataset
+python -m src.dataset.validate_dataset
+python -m src.dataset.split_dataset
+python -m pytest -q
+```
+
+The default split uses seed `42` and an 80:20 ratio: **20 training examples**
+in `datasets/train.jsonl` and **5 evaluation examples** in
+`datasets/eval.jsonl`. Matching `train_provenance.jsonl` and
+`eval_provenance.jsonl` sidecars preserve traceability. The measured counts
+and split settings are in `reports/dataset_split_statistics.json`. Re-running
+with the same inputs and seed reproduces the same records in each split.
+
+Five examples from the generated dataset:
+
+1. **Q:** A RHEL 9 server is responding slowly. Which built-in command can I
+   run to get a broad view of process, memory, paging, I/O, and CPU activity?
+   **A:** Run `vmstat` for an instant report covering processes, memory,
+   paging, block I/O, traps, and CPU activity. The guide also notes that
+   `vmstat -a` displays active and inactive memory.
+   **Source:** Monitoring and managing system status and performance, PDF
+   pages 16 and 178.
+2. **Q:** A customer reports slow disk I/O on a RHEL 9 host. Which documented
+   utility focuses on block-device I/O, and what package provides it?
+   **A:** Use `iostat` to monitor and report loading of system I/O devices;
+   the guide describes it as monitoring I/O on block devices with more
+   detailed statistics than `vmstat`. The `iostat` utility is provided by
+   the `sysstat` package.
+   **Source:** Monitoring and managing system status and performance, PDF
+   pages 16 and 178.
+3. **Q:** The process-level CPU view is not enough; how can an administrator
+   inspect which functions are using CPU time in real time on RHEL 9?
+   **A:** With the `perf` user-space tool installed and root access, run
+   `perf top`. The guide says it profiles CPU usage in real time and shows
+   CPU time used by specific functions; by contrast, `top` generally shows
+   CPU time used by a process or thread.
+   **Source:** Monitoring and managing system status and performance, PDF
+   page 189.
+4. **Q:** How can an administrator ask TuneD for a profile recommendation,
+   apply a profile, and verify which profile is active?
+   **A:** First ensure the TuneD service is running. Run `tuned-adm recommend`
+   to display a recommendation, apply the chosen profile with
+   `tuned-adm profile <profile-name>`, and check the active profile with
+   `tuned-adm active`. The guide also shows
+   `tuned-adm profile virtual-guest powersave` as an example combination.
+   **Source:** Monitoring and managing system status and performance, PDF
+   page 29.
+5. **Q:** I need to distinguish active from inactive memory while investigating
+   a RHEL system. What command does the RHEL guide identify?
+   **A:** Run `vmstat -a` to display active and inactive memory. The guide
+   points to the `vmstat` man page for additional options.
+   **Source:** Monitoring and managing system status and performance, PDF
+   page 178.
+
+These are source-grounded pairs, not assertions that the full V2 telecom and
+SaaS use case is covered. The included corpus currently grounds Linux and
+infrastructure troubleshooting only. The curation procedure and exact
+evidence checks are documented in
+[`prompts/dataset_generation_prompt.md`](prompts/dataset_generation_prompt.md).
+
+Use the three unchanged comparison questions in
+[`prompts/evaluation_prompts.md`](prompts/evaluation_prompts.md) for baseline,
+fine-tuned, and inference-benchmark runs. The notebook
+[`notebooks/assignment_1b_handoff.ipynb`](notebooks/assignment_1b_handoff.ipynb)
+is the single handoff notebook: it executes Parts A and B and shows their
+measured outputs. Its Part C section is reserved for Gyanendra; the final
+all-parts notebook and HTML export are pending that integration. Dataset
+validation covers JSONL parsing, exact record shape, nonempty content,
+minimum lengths, duplicate and near-duplicate instructions, page citations,
+and evidence traceability. `tests/test_dataset.py` also checks that invalid
+evidence is rejected and that the split is deterministic and keeps
+provenance aligned.
+
+Another group member can reproduce the deliverables by pulling the repository,
+installing `requirements.txt`, and running the commands above. Downstream
+training should consume only `datasets/train.jsonl` and evaluation should
+consume `datasets/eval.jsonl`; use the sidecars for attribution and trace
+checks, not as model input. Keep the source URLs and CC BY-SA 3.0 attribution
+with any redistributed source-derived material.
 
 ## Environment setup
 

@@ -284,13 +284,7 @@
     "red_hat_enterprise_linux-9-managing_idm_users_groups_hosts_and_access_control_rules-en-us.txt",
     "red_hat_enterprise_linux-9-monitoring_and_managing_system_status_and_performance-en-us.txt"
   ],
-  "stale_output_files_removed": [
-    "asa-920-vpn-config.txt",
-    "b-cisco-secure-client-admin-guide-5-1.txt",
-    "elb-ag.txt",
-    "network-firewall-developer-guide.txt",
-    "vpc-ug.txt"
-  ],
+  "stale_output_files_removed": [],
   "removal_counts_by_stage": {
     "extraction": 0,
     "length_filter": 0,
@@ -19772,36 +19766,6 @@
       "detected_language": "en",
       "english_probability": 0.1428608890362733,
       "minimum_probability": 0.8
-    },
-    {
-      "unit": "generated_txt_file",
-      "stage": "output_refresh",
-      "reason": "not_in_current_retained_source_set",
-      "filename": "asa-920-vpn-config.txt"
-    },
-    {
-      "unit": "generated_txt_file",
-      "stage": "output_refresh",
-      "reason": "not_in_current_retained_source_set",
-      "filename": "b-cisco-secure-client-admin-guide-5-1.txt"
-    },
-    {
-      "unit": "generated_txt_file",
-      "stage": "output_refresh",
-      "reason": "not_in_current_retained_source_set",
-      "filename": "elb-ag.txt"
-    },
-    {
-      "unit": "generated_txt_file",
-      "stage": "output_refresh",
-      "reason": "not_in_current_retained_source_set",
-      "filename": "network-firewall-developer-guide.txt"
-    },
-    {
-      "unit": "generated_txt_file",
-      "stage": "output_refresh",
-      "reason": "not_in_current_retained_source_set",
-      "filename": "vpc-ug.txt"
     }
   ]
 }
