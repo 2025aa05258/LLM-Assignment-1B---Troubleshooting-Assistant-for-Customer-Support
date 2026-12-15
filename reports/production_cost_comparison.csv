@@ -1,0 +1,4 @@
+Configuration,Peak VRAM (GB),Throughput (tok/s),Cost / 1M tokens (INR - T4 @ ₹3.50/hr),Cost / 1M tokens (INR - A100 @ ₹12.00/hr)
+bfloat16 (Part A baseline),9.23,48.3,20.1288,69.0131
+4-bit NF4 quantized,11.32,37.67,25.8089,88.4877
+4-bit + Speculative Decoding (Step 2),11.36,26.42,36.7987,126.167

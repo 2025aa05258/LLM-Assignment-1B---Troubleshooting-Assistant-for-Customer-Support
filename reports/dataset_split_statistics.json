@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-12T20:08:58.466111+00:00",
+  "generated_at_utc": "2026-12-15T16:07:39.466309+00:00",
   "seed": 42,
   "train_ratio": 0.8,
   "total_examples": 43,
   "train_examples": 34,
   "eval_examples": 9,
-  "train_path": "/Users/shobhanaiyer/Desktop/llm_assignment_1/datasets/train.jsonl",
-  "eval_path": "/Users/shobhanaiyer/Desktop/llm_assignment_1/datasets/eval.jsonl",
-  "train_provenance_path": "/Users/shobhanaiyer/Desktop/llm_assignment_1/datasets/train_provenance.jsonl",
-  "eval_provenance_path": "/Users/shobhanaiyer/Desktop/llm_assignment_1/datasets/eval_provenance.jsonl"
+  "train_path": "/home/jovyan/llmassignment1b/LLM-Assignment-1B---Troubleshooting-Assistant-for-Customer-Support/datasets/train.jsonl",
+  "eval_path": "/home/jovyan/llmassignment1b/LLM-Assignment-1B---Troubleshooting-Assistant-for-Customer-Support/datasets/eval.jsonl",
+  "train_provenance_path": "/home/jovyan/llmassignment1b/LLM-Assignment-1B---Troubleshooting-Assistant-for-Customer-Support/datasets/train_provenance.jsonl",
+  "eval_provenance_path": "/home/jovyan/llmassignment1b/LLM-Assignment-1B---Troubleshooting-Assistant-for-Customer-Support/datasets/eval_provenance.jsonl"
 }

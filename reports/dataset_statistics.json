@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-12T20:08:57.680764+00:00",
+  "generated_at_utc": "2026-12-15T16:07:38.395259+00:00",
   "status": "validated",
   "generation_method": "Manually curated from the cleaned source TXT files.",
   "external_llm_used": false,
@@ -8,9 +8,9 @@
     "instruction",
     "response"
   ],
-  "dataset_path": "/Users/shobhanaiyer/Desktop/llm_assignment_1/datasets/instruction_dataset.jsonl",
-  "provenance_path": "/Users/shobhanaiyer/Desktop/llm_assignment_1/datasets/instruction_dataset_provenance.jsonl",
-  "curated_source_path": "/Users/shobhanaiyer/Desktop/llm_assignment_1/datasets/curated_examples.jsonl",
+  "dataset_path": "/home/jovyan/llmassignment1b/LLM-Assignment-1B---Troubleshooting-Assistant-for-Customer-Support/datasets/instruction_dataset.jsonl",
+  "provenance_path": "/home/jovyan/llmassignment1b/LLM-Assignment-1B---Troubleshooting-Assistant-for-Customer-Support/datasets/instruction_dataset_provenance.jsonl",
+  "curated_source_path": "/home/jovyan/llmassignment1b/LLM-Assignment-1B---Troubleshooting-Assistant-for-Customer-Support/datasets/curated_examples.jsonl",
   "validation": {
     "valid": true,
     "record_count": 43,

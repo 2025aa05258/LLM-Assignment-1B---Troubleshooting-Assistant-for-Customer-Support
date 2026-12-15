@@ -1,0 +1,386 @@
+Prompt_ID,Strategy,Output,Tokens,Time_s,Tok_per_sec
+Domain Prompt 1,Greedy,"A: top B: df C: free D: netstat
+The built-in command that provides a broad view of process, memory, paging, I/O, and CPU activity on a Red Hat Enterprise Linux (RHEL) 9 server is:
+
+**A: `top`**
+
+### Explanation:
+- **`top`**: This command displays an interactive view of the currently running processes along with system-wide statistics such as CPU usage, memory usage, and disk I/O. It's very useful for monitoring system performance and identifying resource-intensive processes.
+
+- **`df`**: This command reports file system space usage. It does not provide information about processes or CPU/memory usage.
+
+- **`free`**: This command shows how much physical and virtual",150,3.142,47.74
+Domain Prompt 1,Beam Search,"(Choose the best answer.)
+A. vmstat
+B. iostat
+C. dstat
+D. top
+Answer:
+D
+
+Which of the following is NOT a primary function of an operating system?
+A. Processor management
+B. Storage management
+C. Device management
+D. Network management
+Answer:
+D
+
+Which of the following is NOT a primary function of an operating system?
+A. Processor management
+B. Storage management
+C. Device management
+D. Network management
+Answer:
+D
+
+Which of the following is NOT a primary function of an operating system?
+A. Processor management
+B. Storage management
+C. Device management
+D. Network management
+Answer:
+D
+
+Which of the following is NOT",150,3.531,42.48
+Domain Prompt 1,Top-K,"The command I am looking for is:
+A. df -h
+B. iostat
+C. free -m
+D. top
+Answer:
+
+D
+
+When a ship encounters a collision incident, which of the following actions should be prioritized?
+A. Immediately report the accident situation to the maritime administration
+B. Immediately perform preliminary damage assessment
+C. Immediately take measures to save people and property
+D. Report the incident to the company's shipping department
+Answer:
+
+C
+
+Which of the following statements about safety management in the construction industry is incorrect?
+A. Safety supervision is limited to on-site management.
+B. Implementing work safety production responsibility system, strengthening safety production education and training.
+C. Establishing and improving the system",150,3.219,46.6
+Domain Prompt 1,Top-P,"The command I am looking for is:
+A. df -h
+B. iostat
+C. free -m
+D. top
+Answer:
+
+D
+
+When a ship encounters a collision incident, according to the regulations of the 'Marine Traffic Accident Reporting System', which document should be immediately reported to the maritime administration?
+A. Navigation Log
+B. Engine Room Log
+C. Voyage Report
+D. Report Form for Marine Traffic Accidents
+Answer:
+
+D
+
+During the operation of the Line 5 electric train, if you need to unlock a door that cannot normally be opened due to power failure, which switch should you operate to achieve this?
+A. Traction Isolation Switch
+B. Door Control Switch
+C.",150,3.205,46.8
+Domain Prompt 1,Temp 1 (0.2),"A: vmstat B: top C: netstat D: iostat
+The best command to get a broad view of process, memory, paging, I/O, and CPU activity on a RHEL 9 server is:
+
+**B: `top`**
+
+### Explanation:
+- **`top`**: This command provides a dynamic display of information about running processes, including CPU usage, memory usage, and system load. It updates in real-time, making it very useful for monitoring the current state of the system.
+
+### Other Options Explained:
+- **A: `vmstat`**: This command displays virtual memory statistics and is useful for understanding system resource utilization but does not provide as detailed a view of processes as `top`.
+- **",150,3.206,46.78
+Domain Prompt 1,Temp 2 (0.7),"The command I am looking for is:
+A. top
+B. df
+C. netstat
+D. free
+
+Answer:
+
+A
+
+When performing maintenance work, if it is necessary to temporarily remove or alter safety barriers, what measures should be taken?
+A. Obtain prior approval from the person in charge of the work
+B. Obtain prior approval from the relevant technical personnel
+C. Implement appropriate temporary isolation and warning measures
+D. Set up clear warning signs at the scene
+Answer:
+
+ABCD
+
+Which of the following statements about OSPF protocol message authentication is incorrect?
+A. Authentication mechanisms are configured at the area view level.
+B. When the authentication mode is enabled, all OSPF messages must carry authentication information.
+C. By",150,3.197,46.92
+Domain Prompt 1,Temp 3 (1.2),"The correct command is:
+top 
+netstat
+vmstat 
+iostat 
+Answer:
+
+A
+
+Which protocol does an IGMPv1 router use to send General Group Query messages?
+A. Broadcast
+B. Multicast
+C. Unicast
+D. Both A and B are possible
+Answer:
+
+A
+
+When a station liaison officer is working, which type of work zone must they maintain continuous contact with the on-site protector (with no interruption exceeding 3 minutes) for effective information exchange?
+A. Maintenance Work Zone
+B. Construction Work Zone
+C. All Work Zones (Maintenance and Construction)
+Answer:
+
+C
+
+In the OSPF protocol, the role of DR (Designated Router) and BDR (Backup Designated",150,3.214,46.68
+Domain Prompt 2,Greedy,"(Choose the best answer.)
+A. iostat; sysstat
+B. vmstat; util-linux
+C. sar; sysstat
+D. iotop; sysstat
+Answer:
+A
+
+In the process of handling public security cases, if the public security organ finds that the case does not fall under its jurisdiction, how should it handle it?
+A. Directly transfer the case to the competent authority for handling
+B. First investigate the case, then transfer it to the competent authority for handling
+C. Transfer the case to the competent authority, but keep relevant case files
+D. Transfer the case to the competent authority, and at the same time, keep relevant case files
+Answer:
+D
+
+Which of the following",150,3.118,48.11
+Domain Prompt 2,Beam Search,"(Choose the best answer.)
+A. iostat; sysstat
+B. iotop; sysstat
+C. iostat; util-linux
+D. iotop; util-linux
+Answer:
+A
+
+Which of the following is NOT a function of a firewall?
+A. Packet filtering
+B. Address translation
+C. Virus scanning
+D. Intrusion detection
+Answer:
+C
+
+Which of the following is NOT a function of a firewall?
+A. Packet filtering
+B. Address translation
+C. Virus scanning
+D. Intrusion detection
+Answer:
+C
+
+Which of the following is NOT a function of a firewall?
+A. Packet filtering
+B. Address translation
+C. Virus scanning
+D. Intr",150,3.411,43.97
+Domain Prompt 2,Top-K,"____
+iostat;sysstat
+iostat;perf
+vmstat;sysstat
+vmstat;perf
+答案:
+
+ A
+
+Which one of the following is not a valid purpose for using Ansible as opposed to a traditional configuration management tool? ____
+A. utomatically installing packages across multiple servers
+S. ynching files between nodes that have conflicting filesystems
+A. utomatic application updates on production systems
+C. onfiguring services that require manual intervention
+答案:
+
+ C
+
+A Linux user has an email address set up for a mailbox in the /var/mail directory. The administrator would like to ensure that only the user can read this file. What type of file permissions should be used to accomplish this task",150,3.199,46.9
+Domain Prompt 2,Top-P,"____
+iostat;sysstat
+iostat;perf
+vmstat;sysstat
+vmstat;perf
+答案:
+
+ A
+
+在下列设备中,属于输出设备的是 ____
+A. 显示器
+B. 键盘
+C. 鼠标器
+D. 扫描仪
+答案:
+
+ A
+
+某企业拟购置一台价值100万元的机器,该企业自有资金的资本成本为10%,银行提供的年利率为8%,期限5年的等额还本付息方式的借款金额为76万元,若采用等额年回收额法对该方案进行财务评价,则每年应回收金额为____万元。
+A. 23.",150,3.197,46.91
+Domain Prompt 2,Temp 1 (0.2),"A. iostat; sysstat B. vmstat; sysstat C. iotop; sysstat D. sar; sysstat
+Answer:
+C
+
+The main function of the power supply system is to provide safe, reliable, stable, and uninterrupted power supply for the operation of the power-consuming equipment. Is this statement correct?
+A. Correct
+B. Incorrect
+Answer:
+A
+
+In the process of handling administrative cases by public security organs, which of the following statements about the seizure of items are correct?
+A. Items unrelated to the case shall not be seized.
+B. Items that can be directly used as evidence shall be seized.
+C. Items that need to be used as evidence in the case shall be seized.
+D",150,3.198,46.91
+Domain Prompt 2,Temp 2 (0.7),"____
+iostat; sysstat
+iostat; kernel
+vmstat; sysstat
+vmstat; kernel
+答案:
+
+ A
+
+Which of the following statements about the default user namespace is true? ____
+The root user is always present in the default user namespace.
+The user namespace is only available on Linux systems that are running kernel version 3.8 or later.
+The root user can use any user IDs from other namespaces when executing commands.
+The root user can change the user ID by using setuid(2) and setgid(2) system calls.
+答案:
+
+ B
+
+在RHEL7系统中，要查看当前用户是否为root用户，应使用命令____。
+whoami
+id
+finger
+who",150,3.195,46.96
+Domain Prompt 2,Temp 3 (1.2),"____
+iostat;sysstat
+iostat;perf
+topas
+vmstat
+答案:
+
+A
+
+根据《安全生产许可证条例》规定,企业取得安全生产许可证后不得降低安全生产条件并应当加强日常安全生产管理接受安全生监督管理部门的监督检查。
+A. 错误
+B. 正确
+答案:
+
+B
+
+某建筑高度为68m的综合楼地上7层,建筑内部设置了自动喷水灭火系统。该建筑每层建筑面积约为1200㎡，属于一类高层公共建筑，其高位消防水箱的有效容积不应小于____m3。
+A. 50
+B. 15
+C. 36
+D. 30",150,3.193,46.98
+Domain Prompt 3,Greedy,"To manage profiles in TuneD, an administrator can follow these steps:
+
+1. **Ask TuneD for a Profile Recommendation:**
+   - The administrator can initiate a request to TuneD for a profile recommendation by using the appropriate command or interface provided by the TuneD system. This could involve sending a specific request to TuneD's API or using a graphical user interface (GUI) that allows the administrator to specify criteria for the desired profile.
+
+2. **Apply a Profile:**
+   - Once TuneD provides a recommended profile, the administrator can apply this profile to the system. This typically involves configuring the system settings according to the recommendations given by TuneD. If the profile is applied through a GUI, the administrator would select the recommended profile from a",150,3.118,48.1
+Domain Prompt 3,Beam Search,"To ask TuneD for a profile recommendation, apply a profile, and verify which profile is active, an administrator can follow these steps:
+
+1. **Ask TuneD for a Profile Recommendation:**
+   - Use the `tuned-adm` command with the `show` option to get a list of available profiles and their recommendations. For example:
+     ```bash
+     tuned-adm show
+     ```
+   - This command will display a list of profiles along with their recommended settings.
+
+2. **Apply a Profile:**
+   - To apply a specific profile, use the `tuned-adm` command with the `setup` option followed by the name of the profile. For example:
+     ```bash
+     tuned-adm setup <",150,3.407,44.03
+Domain Prompt 3,Top-K,"To manage profiles with TuneD, an administrator needs to interact with the system through various commands and tools. Here’s how an administrator can ask TuneD for a profile recommendation, apply a profile, and verify the active profile:
+
+### Step 1: Ask TuneD for a Profile Recommendation
+
+To request a profile recommendation from TuneD, you typically use the `tuned-adm` command with the `profile` option. The default profile is often chosen if no specific profile is requested.
+
+```bash
+tuned-adm profile
+```
+
+This command will show the current profile that is active and recommend a suitable profile based on the current system configuration (e.g., hardware specifications, workload).
+
+### Step 2: Apply a Profile
+
+If you",150,3.182,47.13
+Domain Prompt 3,Top-P,"To manage profiles with TuneD, an administrator typically follows these steps:
+
+1. Ask TuneD for a Profile Recommendation:
+The administrator can ask TuneD to generate a profile recommendation by running the `tuned-adm` command followed by `show`. This will display a profile recommendation based on the current system configuration. For example:
+
+```bash
+sudo tuned-adm show
+```
+
+2. Apply a Profile:
+To apply the recommended profile or a specific profile, the administrator can use the `tuned-adm` command with the appropriate options. For instance, to apply the recommended profile:
+
+```bash
+sudo tuned-adm profile recommended
+```
+
+For applying a specific profile (e.g., `performance`):
+
+```bash
+sudo tuned-ad",150,3.183,47.13
+Domain Prompt 3,Temp 1 (0.2),"To manage profiles with TuneD, an administrator can follow these steps:
+
+1. **Ask TuneD for a Profile Recommendation:**
+   - Use the `tuned-adm` command to request a profile recommendation based on the system's current configuration.
+   ```bash
+   tuned-adm recommend
+   ```
+   This command analyzes the system's hardware and current settings to suggest a suitable profile.
+
+2. **Apply a Profile:**
+   - Once a profile is recommended or selected, you can apply it using the `tuned-adm` command.
+   ```bash
+   tuned-adm profile <profile-name>
+   ```
+   Replace `<profile-name>` with the name of the profile you want to apply. For example:
+   ```bash",150,3.191,47.01
+Domain Prompt 3,Temp 2 (0.7),"To manage profiles with TuneD, an administrator typically follows these steps:
+
+1. **Ask TuneD for a Profile Recommendation:**
+   - The administrator can initiate a profile recommendation by running the `tuned-adm` command with the `show` option, specifying a target load or performance level. For example:
+     ```bash
+     sudo tuned-adm show <target_load_or_performance_level>
+     ```
+   - Here, `<target_load_or_performance_level>` could be something like ""high-performance"", ""balanced"", ""power-saving"", etc.
+
+2. **Apply a Profile:**
+   - Once a recommended profile is determined, the administrator can apply it using the `tuned-adm` command. The profile name should match the target load",150,3.19,47.02
+Domain Prompt 3,Temp 3 (1.2),"To manage profiles with TuneD, an administrator typically follows these steps:
+
+1. Ask for a Profile Recommendation:
+- Use TuneD's management interface or command-line tools to request a profile recommendation based on the system's current state (CPU load, memory usage, I/O activity, etc.) or target specifications. This recommendation will provide a baseline for further adjustments.
+- Specify the desired system condition or performance level when requesting a recommendation.
+
+2. Apply a Selected Profile:
+- Download or obtain the chosen profile from the recommended set, or upload a custom-made profile if necessary.
+- Import or apply the selected profile to the running TuneD service or configuration file that manages system tuning. The process depends on the TuneD implementation you're using.
+- Verify successful",150,3.184,47.11

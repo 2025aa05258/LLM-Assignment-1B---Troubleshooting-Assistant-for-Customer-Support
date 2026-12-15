@@ -1,0 +1,62 @@
+Prompt_ID,Prompt,Baseline_Output,Adapter_B_Output,Adapter_Tokens,Adapter_Tok_per_sec
+Prompt 1,"A RHEL 9 server is responding slowly. Which built-in command can I run to get a broad view of process, memory, paging, I/O, and CPU activity?","A: top B: df C: free D: netstat
+The built-in command that provides a broad view of process, memory, paging, I/O, and CPU activity on a Red Hat Enterprise Linux (RHEL) 9 server is:
+
+**A: `top`**
+
+### Explanation:
+- **`top`**: This command displays an interactive view of the currently running processes along with system-wide statistics such as CPU usage, memory usage, and disk I/O. It's very useful for monitoring system performance and identifying resource-intensive processes.
+
+- **`df`**: This command reports file system space usage. It does not provide information about processes or CPU/memory usage.
+
+- **`free`**: This command shows how much physical and virtual","The `top` command will give you a broad view of the system's processes, memory, paging, I/O, and CPU activity. It shows the top processes in terms of CPU usage, and allows you to sort them by other metrics such as memory usage or time spent on the system. It also provides a snapshot of the system's current state, which can be useful for troubleshooting performance issues.
+
+To use `top`, open a terminal and type:
+
+```bash
+top
+```
+
+This will start the `top` utility, which displays information about running processes, system load, and other statistics. You can press `q` to quit the program.",133,24.71
+Prompt 2,"A customer reports slow disk I/O on a RHEL 9 host. Which documented utility focuses on block-device I/O, and what package provides it?","(Choose the best answer.)
+A. iostat; sysstat
+B. vmstat; util-linux
+C. sar; sysstat
+D. iotop; sysstat
+Answer:
+A
+
+In the process of handling public security cases, if the public security organ finds that the case does not fall under its jurisdiction, how should it handle it?
+A. Directly transfer the case to the competent authority for handling
+B. First investigate the case, then transfer it to the competent authority for handling
+C. Transfer the case to the competent authority, but keep relevant case files
+D. Transfer the case to the competent authority, and at the same time, keep relevant case files
+Answer:
+D
+
+Which of the following",The `bdflush` utility is the documented utility that focuses on block-device I/O. It is provided in the `sysfsutils` package.,31,24.93
+Prompt 3,"How can an administrator ask TuneD for a profile recommendation, apply a profile, and verify which profile is active?","To manage profiles in TuneD, an administrator can follow these steps:
+
+1. **Ask TuneD for a Profile Recommendation:**
+   - The administrator can initiate a request to TuneD for a profile recommendation by using the appropriate command or interface provided by the TuneD system. This could involve sending a specific request to TuneD's API or using a graphical user interface (GUI) that allows the administrator to specify criteria for the desired profile.
+
+2. **Apply a Profile:**
+   - Once TuneD provides a recommended profile, the administrator can apply this profile to the system. This typically involves configuring the system settings according to the recommendations given by TuneD. If the profile is applied through a GUI, the administrator would select the recommended profile from a","To request a profile recommendation, the administrator can use the following command:
+
+```
+tuned-adm profile <profile-name>
+```
+
+To apply a profile, the administrator can use the following command:
+
+```
+tuned-adm active <profile-name>
+```
+
+To verify which profile is active, the administrator can use the following command:
+
+```
+tuned-adm active
+```
+
+This will display the name of the currently active profile.",90,25.15
