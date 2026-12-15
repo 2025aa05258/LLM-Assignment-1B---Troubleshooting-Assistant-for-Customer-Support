@@ -2,6 +2,8 @@
 -r requirements.txt
 
 # GPU / LLM fine-tuning & inference optimization (BITS Remote Lab CUDA environment)
+numpy>=2.0
+brotli>=1.1.0
 torch>=2.2
 transformers>=4.46
 accelerate>=0.34
