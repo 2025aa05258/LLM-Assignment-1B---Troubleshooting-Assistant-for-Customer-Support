@@ -1,0 +1,11 @@
+# Base CPU data & notebook dependencies
+-r requirements.txt
+
+# GPU / LLM fine-tuning & inference optimization (BITS Remote Lab CUDA environment)
+torch>=2.2
+transformers>=4.46
+accelerate>=0.34
+peft>=0.13
+bitsandbytes>=0.44
+datasets>=2.20
+nbconvert>=7.16
