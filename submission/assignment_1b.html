@@ -7802,7 +7802,12 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Assignment-1B-%E2%80%94-Domain-LLM-Adaptation-&amp;-Production-Optimization">Assignment 1B — Domain LLM Adaptation &amp; Production Optimization<a class="anchor-link" href="#Assignment-1B-%E2%80%94-Domain-LLM-Adaptation-&amp;-Production-Optimization">¶</a></h1><h2 id="Variant-V2:-Troubleshooting-Assistant-for-Customer-Support">Variant V2: Troubleshooting Assistant for Customer Support<a class="anchor-link" href="#Variant-V2:-Troubleshooting-Assistant-for-Customer-Support">¶</a></h2><p><strong>Team:</strong> Shobhana, Gyanendra, Khusham, Devashish<br/>
+<h1 id="Assignment-1B-%E2%80%94-Domain-LLM-Adaptation-&amp;-Production-Optimization">Assignment 1B — Domain LLM Adaptation &amp; Production Optimization<a class="anchor-link" href="#Assignment-1B-%E2%80%94-Domain-LLM-Adaptation-&amp;-Production-Optimization">¶</a></h1><h2 id="Variant-V2:-Troubleshooting-Assistant-for-Customer-Support">Variant V2: Troubleshooting Assistant for Customer Support<a class="anchor-link" href="#Variant-V2:-Troubleshooting-Assistant-for-Customer-Support">¶</a></h2><p><strong>Team:</strong> Group 15<br/>
+<strong>Members:</strong>
+IYER R SHOBHANA RAGHURAMAN JAYA - 2025aa05258<br/>
+GYANENDRA PRASAD - 2025aa05771<br/>
+KHUSHAM U DIN AHANGER - 2025aa05936<br/>
+DEVASHISH VERMA - 2025aa05826<br/>
 <strong>Domain:</strong> Telecom / SaaS / Cloud Infrastructure — Support Ticket Deflection<br/>
 <strong>End-to-End Pipeline:</strong> Domain Data (Part A) → QLoRA Fine-Tuning (Part B) → Quantization, Speculative Decoding &amp; Production Economics (Part C)</p>
 <p>This notebook contains the <strong>complete, end-to-end executable pipeline</strong> for Assignment 1B:</p>
@@ -7812,7 +7817,7 @@ a.anchor-link {
 <li><strong>Part C:</strong> <strong>Decoding strategies</strong> (Greedy, Beam Search, Top-K, Top-P, Temperature Scaling) (<strong>Step 1</strong>), <strong>Speculative Decoding</strong> (<strong>Step 2</strong>), <strong>4-bit NF4 Quantization &amp; Production Cost / 1M tokens</strong> (<strong>Step 3</strong>), and the <strong>Optional Production Extension</strong> (Fine-tuned Adapter + 4-bit + Speculative Decoding).</li>
 </ul>
 <blockquote>
-<p><strong>Execution note:</strong> Part A Step 1 and Part B1 run on CPU using <code>src/</code>. Part A Step 2, Part B2/B3, and Part C require a CUDA GPU (tested design for BITS Remote Lab T4 16 GB / L40S / A100).</p>
+<p><strong>Execution note:</strong> Part A Step 1 and Part B1 run on CPU using <code>src/</code>. Part A Step 2, Part B2/B3, and Part C require a CUDA GPU .</p>
 </blockquote>
 </div>
 </div>
@@ -10178,7 +10183,7 @@ where hourly rate is <strong>₹3.50/hr for T4</strong> and <strong>₹12.00/hr 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Optional-Extension-(No-Marks)-%E2%80%94-Fine-Tuned-Adapter-+-4-bit-+-Speculative-Decoding">Optional Extension (No Marks) — Fine-Tuned Adapter + 4-bit + Speculative Decoding<a class="anchor-link" href="#Optional-Extension-(No-Marks)-%E2%80%94-Fine-Tuned-Adapter-+-4-bit-+-Speculative-Decoding">¶</a></h2><p>We load our fine-tuned <strong>QLoRA Adapter B</strong> on top of the <strong>4-bit NF4</strong> model and run <strong>Speculative Decoding</strong> with <code>Qwen2.5-0.5B-Instruct</code> on the 3 core evaluation prompts to evaluate the full production stack.</p>
+<h2 id="Fine-Tuned-Adapter-+-4-bit-+-Speculative-Decoding">Fine-Tuned Adapter + 4-bit + Speculative Decoding<a class="anchor-link" href="#Fine-Tuned-Adapter-+-4-bit-+-Speculative-Decoding">¶</a></h2><p>We load our fine-tuned <strong>QLoRA Adapter B</strong> on top of the <strong>4-bit NF4</strong> model and run <strong>Speculative Decoding</strong> with <code>Qwen2.5-0.5B-Instruct</code> on the 3 core evaluation prompts to evaluate the full production stack.</p>
 </div>
 </div>
 </div>
